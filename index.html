@@ -1,0 +1,971 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>컷앤포스트 · Cut&amp;Post — 미용실 전용 홍보 키트</title>
+<style>
+/*
+  Design study (3 distinct concepts):
+  1. Glossy black salon appointment book with brass coil binding & gold foil text
+  2. Terracotta & travertine flagship salon mirror wall (warm stone, espresso wood, brushed bronze)
+  3. Bright mint apothecary product label with mono grid
+  Selected: #2 — Flagship salon mirror wall: warm stone-sand ground (#F2EBE1), deep espresso ink (#1E1814),
+  brushed bronze-terracotta accent (#9B563A), clean editorial photography frames, charcoal pricing contrast block.
+*/
+:root {
+  --bg: #F2EBE1;
+  --surface: #FAF6F0;
+  --surface-2: #E9DFD2;
+  --ink: #1E1814;
+  --ink-muted: #5C5047;
+  --accent: #9B563A;
+  --accent-dark: #7C412A;
+  --dark: #1E1814;
+  --dark-surface: #2B231D;
+  --border: rgba(30, 24, 20, 0.14);
+  --ok: #2D6A4F;
+  --radius: 18px;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, sans-serif;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+body {
+  padding-bottom: calc(40px + env(safe-area-inset-bottom));
+}
+
+/* Brand name finalized: 컷앤포스트 (Cut&Post) */
+
+.wrap {
+  width: 100%;
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+/* Hero */
+.hero {
+  padding: 28px 0 36px;
+}
+.nav-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 32px;
+}
+.logo {
+  font-family: 'Hahmlet', 'Pretendard', serif;
+  font-size: 24px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+}
+.logo-sub {
+  font-family: 'Pretendard', sans-serif;
+  font-size: 12px;
+  color: var(--ink-muted);
+  margin-left: 6px;
+  font-weight: 500;
+}
+.nav-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0 18px;
+  border-radius: 999px;
+  background: var(--ink);
+  color: #FAF6F0;
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.hero-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 28px;
+  align-items: center;
+}
+@media (min-width: 760px) {
+  .hero-grid {
+    grid-template-columns: 1.15fr 0.85fr;
+    gap: 40px;
+  }
+}
+
+.hero h1 {
+  font-family: 'Hahmlet', 'Pretendard', serif;
+  font-size: clamp(30px, 6.5vw, 46px);
+  font-weight: 700;
+  line-height: 1.24;
+  letter-spacing: -0.025em;
+  margin-bottom: 16px;
+}
+.hero h1 em {
+  font-style: normal;
+  color: var(--accent);
+}
+.hero-desc {
+  font-size: 16px;
+  color: var(--ink-muted);
+  margin-bottom: 24px;
+  max-width: 48ch;
+}
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.btn-primary {
+  appearance: none;
+  border: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 52px;
+  padding: 0 24px;
+  border-radius: 14px;
+  background: var(--accent);
+  color: #FFFFFF;
+  font-family: inherit;
+  font-size: 16px;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+  transition: transform 0.12s, background 0.15s;
+}
+.btn-primary:active { transform: scale(0.98); background: var(--accent-dark); }
+.btn-ghost {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 52px;
+  padding: 0 20px;
+  border-radius: 14px;
+  border: 1.5px solid var(--border);
+  background: var(--surface);
+  color: var(--ink);
+  font-size: 15px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.trust-line {
+  margin-top: 16px;
+  font-size: 13px;
+  color: var(--ink-muted);
+}
+
+/* Visual proof frame */
+.hero-visual {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+.photo-card {
+  position: relative;
+  border-radius: 18px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  aspect-ratio: 3 / 4;
+}
+.photo-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.photo-tag {
+  position: absolute;
+  left: 10px;
+  bottom: 10px;
+  right: 10px;
+  background: rgba(30, 24, 20, 0.78);
+  color: #FAF6F0;
+  font-size: 12px;
+  font-weight: 600;
+  padding: 7px 10px;
+  border-radius: 10px;
+  backdrop-filter: blur(6px);
+}
+
+/* Section base */
+section {
+  padding: 40px 0;
+  border-top: 1px solid var(--border);
+}
+.sec-title {
+  font-family: 'Hahmlet', 'Pretendard', serif;
+  font-size: clamp(22px, 4.8vw, 30px);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  margin-bottom: 10px;
+}
+.sec-sub {
+  font-size: 15px;
+  color: var(--ink-muted);
+  margin-bottom: 24px;
+}
+
+/* Proof strip */
+.proof-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  margin-top: 12px;
+}
+@media (max-width: 560px) {
+  .proof-grid { grid-template-columns: 1fr; }
+}
+.proof-item {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 18px;
+}
+.proof-num {
+  font-size: 24px;
+  font-weight: 800;
+  color: var(--accent);
+  margin-bottom: 4px;
+}
+.proof-label {
+  font-size: 14px;
+  color: var(--ink-muted);
+}
+
+/* 3-step workflow */
+.steps {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 14px;
+}
+@media (min-width: 720px) {
+  .steps { grid-template-columns: repeat(3, 1fr); }
+}
+.step {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 22px;
+}
+.step-no {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--accent);
+  margin-bottom: 8px;
+}
+.step h3 {
+  font-size: 17px;
+  font-weight: 700;
+  margin-bottom: 6px;
+}
+.step p {
+  font-size: 14px;
+  color: var(--ink-muted);
+}
+
+/* Sample Showcase */
+.showcase {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 16px;
+}
+@media (min-width: 720px) {
+  .showcase { grid-template-columns: 1.05fr 0.95fr; }
+}
+.sample-box {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+.sample-img-wrap {
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  background: var(--surface-2);
+}
+.sample-img-wrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 22%;
+  display: block;
+}
+.sample-body {
+  padding: 18px;
+}
+.sample-body h3 {
+  font-size: 16px;
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+.copy-preview {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 12px 14px;
+  font-size: 14px;
+  color: var(--ink);
+  white-space: pre-line;
+  margin-bottom: 10px;
+}
+.tag-line {
+  font-size: 13px;
+  color: var(--accent-dark);
+  font-weight: 500;
+  word-break: keep-all;
+}
+
+.sample-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
+}
+.sample-link-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 40px;
+  padding: 0 14px;
+  border-radius: 10px;
+  border: 1.5px solid var(--border);
+  background: var(--surface-2);
+  color: var(--ink);
+  font-size: 13px;
+  font-weight: 700;
+  text-decoration: none;
+}
+.sample-link-btn.accent {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: #FAF6F0;
+}
+.talk-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 14px;
+  margin-top: 16px;
+}
+@media (min-width: 720px) {
+  .talk-grid { grid-template-columns: repeat(3, 1fr); }
+}
+.talk-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+.talk-card img {
+  width: 100%;
+  height: auto;
+  display: block;
+  background: #A9BDDC;
+}
+.talk-cap {
+  padding: 14px 16px;
+}
+.talk-cap strong {
+  display: block;
+  font-size: 15px;
+  margin-bottom: 4px;
+}
+.talk-cap span {
+  font-size: 13px;
+  color: var(--ink-muted);
+}
+
+/* Pricing */
+.pricing-section {
+  background: var(--dark);
+  color: #FAF6F0;
+  border-top: none;
+  margin: 24px -20px 0;
+  padding: 44px 20px;
+  border-radius: 26px;
+}
+@media (min-width: 960px) {
+  .pricing-section { margin: 24px 0 0; padding: 48px 36px; }
+}
+.pricing-section .sec-sub { color: #CBBCAE; }
+.plan-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 14px;
+}
+@media (min-width: 720px) {
+  .plan-grid { grid-template-columns: repeat(3, 1fr); }
+}
+.plan {
+  background: var(--dark-surface);
+  border: 1px solid rgba(255,255,255,0.12);
+  border-radius: var(--radius);
+  padding: 22px;
+  display: flex;
+  flex-direction: column;
+}
+.plan.featured {
+  border-color: var(--accent);
+  background: #33261E;
+}
+.plan-name {
+  font-size: 14px;
+  font-weight: 700;
+  color: #E8C7B2;
+  margin-bottom: 6px;
+}
+.plan-price {
+  font-size: 26px;
+  font-weight: 800;
+  margin-bottom: 4px;
+}
+.plan-note {
+  font-size: 12px;
+  color: #B9AA9D;
+  margin-bottom: 16px;
+}
+.plan ul {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-size: 14px;
+  color: #F2EAE0;
+  margin-bottom: 18px;
+  flex: 1;
+}
+.plan li::before {
+  content: "✓ ";
+  color: #E6A984;
+  font-weight: 700;
+}
+.plan-btn {
+  appearance: none;
+  border: 1px solid rgba(255,255,255,0.22);
+  background: transparent;
+  color: #FAF6F0;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  min-height: 46px;
+  border-radius: 12px;
+  cursor: pointer;
+}
+.plan.featured .plan-btn {
+  background: var(--accent);
+  border-color: var(--accent);
+}
+
+/* Sample Request Form */
+.form-card {
+  background: var(--surface);
+  border: 1.5px solid var(--border);
+  border-radius: 22px;
+  padding: 24px;
+}
+.field {
+  margin-bottom: 16px;
+}
+.field label {
+  display: block;
+  font-size: 14px;
+  font-weight: 700;
+  margin-bottom: 6px;
+}
+.field input, .field select, .field textarea {
+  width: 100%;
+  min-height: 48px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  border: 1.5px solid var(--border);
+  background: #FFFFFF;
+  color: var(--ink);
+  font-family: inherit;
+  font-size: 15px;
+}
+.field textarea { min-height: 92px; resize: vertical; }
+.channel-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.ch-pill {
+  appearance: none;
+  border: 1.5px solid var(--border);
+  background: #FFFFFF;
+  color: var(--ink);
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  min-height: 44px;
+  padding: 0 14px;
+  border-radius: 12px;
+  cursor: pointer;
+}
+.ch-pill.on {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: #FAF6F0;
+}
+.submit-btn {
+  width: 100%;
+  min-height: 54px;
+  border: none;
+  border-radius: 14px;
+  background: var(--accent);
+  color: #fff;
+  font-family: inherit;
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+  margin-top: 6px;
+}
+.submit-btn:active { background: var(--accent-dark); }
+.saved-banner {
+  display: none;
+  margin-top: 16px;
+  padding: 14px 16px;
+  border-radius: 14px;
+  background: #E7F3EC;
+  color: var(--ok);
+  border: 1px solid rgba(45,106,79,0.25);
+  font-size: 14px;
+  font-weight: 600;
+}
+.saved-banner.show { display: block; }
+
+/* FAQ */
+.faq-item {
+  border-bottom: 1px solid var(--border);
+  padding: 16px 0;
+}
+.faq-q {
+  width: 100%;
+  background: none;
+  border: none;
+  text-align: left;
+  font-family: inherit;
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--ink);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  min-height: 44px;
+  cursor: pointer;
+}
+.faq-a {
+  display: none;
+  font-size: 14px;
+  color: var(--ink-muted);
+  padding-top: 8px;
+}
+.faq-item.open .faq-a { display: block; }
+
+.footer {
+  padding: 28px 0 8px;
+  font-size: 13px;
+  color: var(--ink-muted);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.owner-prompt-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 46px;
+  padding: 0 18px;
+  margin-top: 8px;
+  border-radius: 12px;
+  background: var(--surface-2);
+  color: var(--ink);
+  font-size: 14px;
+  font-weight: 700;
+  text-decoration: none;
+  width: fit-content;
+}
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <header class="hero">
+    <div class="nav-row">
+      <div>
+        <span class="logo" id="logoText">컷앤포스트</span>
+        <span class="logo-sub" id="logoEn">Cut&amp;Post</span>
+      </div>
+      <a href="#apply" class="nav-cta">무료 샘플 신청</a>
+    </div>
+
+    <div class="hero-grid">
+      <div>
+        <h1>시술 사진 1장만 보내세요.<br><em>인스타 · 쇼츠 · 당근</em>이<br>매일 딱 완성됩니다.</h1>
+        <p class="hero-desc">
+          3개 지점 미용실 대표가 직접 운영하며 만든 미용실 전용 홍보 키트.
+          비밀번호를 맡기지 않아도 매일 정시에 완성된 사진·문구·해시태그·25초 릴스를 배달해 드려요.
+        </p>
+        <div class="hero-actions">
+          <a href="#apply" class="btn-primary">사진 3장으로 릴스 무료 받기</a>
+          <a href="#samples" class="btn-ghost">제작 예시 보기</a>
+        </div>
+        <p class="trust-line">계정 로그인 정보 불필요 · 결제 정보 없이 무료 샘플 체험</p>
+      </div>
+
+      <div class="hero-visual">
+        <div class="photo-card">
+          <img src="sample_photo.jpg" alt="시술 사진 인스타 키트 예시">
+          <div class="photo-tag">인스타 피드 · 첫 댓글 태그</div>
+        </div>
+        <div class="photo-card">
+          <img src="sample_thumb.jpg" alt="미용실 정보형 쇼츠 예시">
+          <div class="photo-tag">25초 정보형 릴스 · 썸네일</div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <section>
+    <h2 class="sec-title">현직 3개 지점 매장에서 먼저 검증했습니다</h2>
+    <p class="sec-sub">카페·세차장까지 다 받는 범용 대행과 달리, 미용실 손님이 예약 버튼을 누르게 만드는 문법만 담았습니다.</p>
+    <div class="proof-grid">
+      <div class="proof-item">
+        <div class="proof-num">0건</div>
+        <div class="proof-label">계정 비밀번호·본인인증 요구 (보안 걱정 없는 키트 배달형)</div>
+      </div>
+      <div class="proof-item">
+        <div class="proof-num">3개 지점</div>
+        <div class="proof-label">은결하다 플래그십 매장에서 매일 실전 발행·A/B 테스트 중</div>
+      </div>
+      <div class="proof-item">
+        <div class="proof-num">AI 표식 0</div>
+        <div class="proof-label">실사 시술 사진 기반 · 메타데이터 점검으로 자연스러운 노출</div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2 class="sec-title">원장님은 시술 사진만 보내면 끝</h2>
+    <p class="sec-sub">복잡한 편집·해시태그 고민·당근 소식 작성 시간을 매일 40분 이상 아껴 드려요.</p>
+    <div class="steps">
+      <div class="step">
+        <div class="step-no">STEP 01</div>
+        <h3>전용방에 사진 전송</h3>
+        <p>오늘 한 컷·펌·염색 사진을 평소처럼 찍어서 전용 카톡방에 올려 주세요.</p>
+      </div>
+      <div class="step">
+        <div class="step-no">STEP 02</div>
+        <h3>미용실 맞춤 제작</h3>
+        <p>정확한 스타일명·비율 크롭·짧은 1줄 본문·첫 댓글 지역 해시태그·25초 쇼츠와 당근 소식을 만듭니다.</p>
+      </div>
+      <div class="step">
+        <div class="step-no">STEP 03</div>
+        <h3>정시 배달 &amp; 1탭 게시</h3>
+        <p>매일 오전 9시 30분 전 완성본을 받아 복붙만 하면 인스타·당근·블로그까지 한 번에 끝납니다.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="service-video">
+    <h2 class="sec-title">54초로 보는 컷앤포스트 진행 방식</h2>
+    <p class="sec-sub">시술 사진 전송부터 쇼츠·블로그·톡톡 자동답장·플레이스 상위노출까지 한 번에 확인하세요.</p>
+    <div style="border-radius:18px;overflow:hidden;border:1.5px solid var(--border);background:#14110f;box-shadow:0 12px 30px rgba(30,24,20,0.08);">
+      <video controls playsinline preload="metadata" poster="cutnpost-service-guide-thumb.jpg" aria-label="컷앤포스트 54초 서비스 소개 영상" style="width:100%;height:auto;display:block;aspect-ratio:16/9;background:#14110f;">
+        <source src="cutnpost-service-guide-v2.mp4" type="video/mp4">
+        브라우저가 HTML5 동영상을 지원하지 않습니다.
+      </video>
+      <div style="padding:12px 18px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;background:var(--surface);">
+        <span style="font-size:13px;color:var(--ink-muted);">재생 버튼을 누르면 소리와 함께 컷앤포스트 진행 과정을 바로 보실 수 있어요.</span>
+      </div>
+    </div>
+  </section>
+
+  <section id="samples">
+    <h2 class="sec-title">실제로 이렇게 도착합니다</h2>
+    <p class="sec-sub">과한 광고 티는 빼고, 저장과 예약으로 이어지는 깔끔한 구성으로 전달해 드려요.</p>
+    <div class="showcase">
+      <div class="sample-box">
+        <div class="sample-img-wrap">
+          <img src="sample_photo2.jpg" alt="미디엄 레이어드 C컬 샘플">
+        </div>
+        <div class="sample-body">
+          <h3>인스타그램 피드 + 당근 동네 소식 세트</h3>
+          <div class="copy-preview">부드럽게 얼굴선을 감싸는 미디엄 레이어드 ✨</div>
+          <div class="tag-line">#은결하다 #마곡미용실 #마곡나루미용실 #미디엄레이어드컷 #레이어드C컬 #여자중단발</div>
+          <div class="sample-links">
+            <a class="sample-link-btn accent" href="https://www.instagram.com/ek_hada_official/" target="_blank">인스타 피드 본문 보기 ↗</a>
+            <a class="sample-link-btn" href="https://m.blog.naver.com/lululu99/224509598026" target="_blank">블로그 발행 예시 ↗</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="sample-box">
+        <div class="sample-img-wrap">
+          <img src="sample_thumb.jpg" alt="매직 부스스함 정보형 릴스 썸네일">
+        </div>
+        <div class="sample-body">
+          <h3>25초 정보형 릴스·쇼츠 (자연스러운 음성 + 썸네일)</h3>
+          <div class="copy-preview">매직·볼륨매직 직후엔 괜찮다가
+시간이 지날수록 부스스하고 꺾이는 이유?
+1:1 부위별 진단으로 해결하는 법을 담았어요.</div>
+          <div class="tag-line">유튜브 쇼츠 · 인스타 릴스 · 당근 겸용</div>
+          <div class="sample-links">
+            <a class="sample-link-btn accent" href="https://www.youtube.com/shorts/xsoXhNyE4Bk" target="_blank">유튜브 쇼츠 본문 보기 ↗</a>
+            <a class="sample-link-btn" href="https://www.instagram.com/reel/Dhg2G93FcAO/" target="_blank">인스타 릴스 보기 ↗</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="talktalk-samples">
+    <h2 class="sec-title">실제 매장 AI 톡톡 자동답변 예시</h2>
+    <p class="sec-sub">새벽 문의부터 가격·기장추가·디자이너 빈 시간 조회까지, 매크로 티 없이 매장 기준으로 학습해 응대합니다.</p>
+    <div class="talk-grid">
+      <div class="talk-card">
+        <img src="talktalk_1_time.jpg" alt="톡톡 시술시간 문의 자동답변 예시">
+        <div class="talk-cap">
+          <strong>오전 7시 시술시간 문의</strong>
+          <span>모발 상태별 차이 설명 → 날짜·희망 마감시간 확인 연결</span>
+        </div>
+      </div>
+      <div class="talk-card">
+        <img src="talktalk_2_price.jpg" alt="톡톡 클리닉 기장추가 자동답변 예시">
+        <div class="talk-cap">
+          <strong>기장추가 · 할인 가격 안내</strong>
+          <span>리커버리 vs 카나토 30% 할인까지 정확히 구분 안내</span>
+        </div>
+      </div>
+      <div class="talk-card">
+        <img src="talktalk_3_booking.jpg" alt="톡톡 예약 가능 시간 자동답변 예시">
+        <div class="talk-cap">
+          <strong>디자이너 예약 빈 시간 조회</strong>
+          <span>24일 마감 확인 → 25일 30분 단위 예약 가능 시간 제시</span>
+        </div>
+      </div>
+    </div>
+    <p class="trust-line" style="margin-top:12px;">※ 실제 은결하다 매장에서 운영 중인 AI 톡톡 자동답변 화면입니다. (공개 전 고객 닉네임·디자이너명 모자이크 처리를 원하시면 바로 가려 드려요.)</p>
+  </section>
+
+  <section class="pricing-section" id="pricing">
+    <h2 class="sec-title">컷앤포스트 4가지 핵심 상품</h2>
+    <p class="sec-sub">필요한 상품만 골라 조합하실 수 있어요. 런칭 특가로 부담 없이 시작해 보세요.</p>
+    <div class="plan-grid" style="grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));">
+      <div class="plan featured">
+        <div class="plan-name">상품 1 · 매일 쇼츠 업로드</div>
+        <div class="plan-price">월 9.9만원</div>
+        <div class="plan-note"><span style="text-decoration:line-through;opacity:0.7;">정가 20만원</span> · 옵션1 자동제작+배포<br>옵션2 직접영상 배포 <span style="text-decoration:line-through;opacity:0.7;">10만</span> → <strong>5.5만원</strong></div>
+        <ul>
+          <li>인스타 릴스 · 유튜브 쇼츠 · 당근 동시 배포</li>
+          <li>옵션1: 컨셉 자동 영상제작 + 매일 배포</li>
+          <li>옵션2: 원장님 직접 영상 매일 배포</li>
+        </ul>
+        <button class="plan-btn" data-plan="상품 1 · 매일 쇼츠 (자동제작 9.9만원)">이 상품으로 신청</button>
+      </div>
+
+      <div class="plan">
+        <div class="plan-name">상품 2 · 블로그 자동배포</div>
+        <div class="plan-price">월 10만원</div>
+        <div class="plan-note"><span style="text-decoration:line-through;opacity:0.7;">정가 20만원</span> · SEO 키워드 자동 발행</div>
+        <ul>
+          <li>전·중·후 사진/영상 카톡 전송만으로 완성</li>
+          <li>노출 잘 되는 SEO 키워드 AI 자동 선정</li>
+          <li>원하시는 블로그에 직접 글 작성·발행</li>
+          <li><a href="https://m.blog.naver.com/lululu99/224509598026" target="_blank" style="color:#E8C7B2;text-decoration:underline;">실제 블로그 발행 예시 보기 ↗</a></li>
+        </ul>
+        <button class="plan-btn" data-plan="상품 2 · 블로그 자동배포 (10만원)">이 상품으로 신청</button>
+      </div>
+
+      <div class="plan">
+        <div class="plan-name">상품 3 · 톡톡 자동답장</div>
+        <div class="plan-price">월 22만원</div>
+        <div class="plan-note"><span style="text-decoration:line-through;opacity:0.7;">정가 55만원</span> · 매니저·관리자 비용 절감</div>
+        <ul>
+          <li>헤어 예약 프로그램 연동 · 실시간 빈 시간 안내 &amp; 예약 상담</li>
+          <li>가격·시술시간 등 살롱별 디테일 맞춤 학습·응대</li>
+          <li>환불·클레임·불만건은 별도 안내 없이 원장님 직접 상담 전환</li>
+          <li>직접 상담 시 자동 감지해 AI 답장 일시정지</li>
+        </ul>
+        <button class="plan-btn" data-plan="상품 3 · 톡톡 자동답장 (22만원)">이 상품으로 신청</button>
+      </div>
+
+      <div class="plan">
+        <div class="plan-name">상품 4 · 플레이스 순위 보장</div>
+        <div class="plan-price">월 100~150만원</div>
+        <div class="plan-note">경쟁도별 상이 · 광고 제외 순위</div>
+        <ul>
+          <li>네이버 플레이스 「지역+미용실」 보장형</li>
+          <li>예: 마곡+미용실 5위 내 / 홍대+미용실 5위 내</li>
+          <li>광고 영역 제외 실제 순위 기준 관리</li>
+        </ul>
+        <button class="plan-btn" data-plan="상품 4 · 플레이스 순위 보장형 (100~150만원)">이 상품으로 신청</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="apply">
+    <h2 class="sec-title">무료 샘플 신청하기</h2>
+    <p class="sec-sub">결제 카드 입력 없이, 시술 사진 3장으로 [릴스 1편 + 캡션 3종]을 먼저 만들어 드려요.</p>
+    <div class="form-card">
+      <form id="sampleForm">
+        <div class="field">
+          <label for="salonName">매장명</label>
+          <input id="salonName" type="text" placeholder="예: 은결하다 마곡나루점" required>
+        </div>
+        <div class="field">
+          <label for="region">지역 (동·역 이름)</label>
+          <input id="region" type="text" placeholder="예: 서울 강서구 마곡나루역" required>
+        </div>
+        <div class="field">
+          <label for="phone">연락처 (카톡 받을 번호)</label>
+          <input id="phone" type="tel" placeholder="010-0000-0000" required>
+        </div>
+        <div class="field">
+          <label for="planSelect">관심 요금제</label>
+          <select id="planSelect">
+            <option value="미정 (상담 후 결정)">아직 미정 (상담 후 결정)</option>
+            <option value="상품 1 · 매일 쇼츠 (자동제작 9.9만원)" selected>상품 1-1 · 쇼츠 자동제작+배포 (9.9만원)</option>
+            <option value="상품 1 · 매일 쇼츠 (직접영상 5.5만원)">상품 1-2 · 쇼츠 직접영상 배포 (5.5만원)</option>
+            <option value="상품 2 · 블로그 자동배포 (10만원)">상품 2 · 블로그 자동배포 (10만원)</option>
+            <option value="상품 3 · 톡톡 자동답장 (22만원)">상품 3 · 톡톡 자동답장 (22만원)</option>
+            <option value="상품 4 · 플레이스 순위 보장형 (100~150만원)">상품 4 · 플레이스 순위 보장 (100~150만원)</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>주로 올리고 싶은 채널</label>
+          <div class="channel-row" id="channelRow">
+            <button type="button" class="ch-pill on" data-ch="인스타그램">인스타그램</button>
+            <button type="button" class="ch-pill on" data-ch="릴스·쇼츠">릴스·쇼츠</button>
+            <button type="button" class="ch-pill on" data-ch="당근 소식">당근 소식</button>
+            <button type="button" class="ch-pill" data-ch="네이버 블로그">네이버 블로그</button>
+          </div>
+        </div>
+        <div class="field">
+          <label for="note">가장 고민되는 점 (선택)</label>
+          <textarea id="note" placeholder="예: 사진은 많은데 올릴 시간이 없어요 / 인스타 조회수가 안 나와요"></textarea>
+        </div>
+        <button type="submit" class="submit-btn">무료 샘플 신청 접수</button>
+      </form>
+      <div class="saved-banner" id="savedBanner"></div>
+    </div>
+  </section>
+
+  <section>
+    <h2 class="sec-title">자주 묻는 질문</h2>
+    <div class="faq-item open">
+      <button class="faq-q" type="button">인스타나 네이버 비밀번호를 꼭 넘겨야 하나요? <span>+</span></button>
+      <div class="faq-a">아니요! 기본 키트는 계정 비밀번호 없이 완성된 사진·문구·쇼츠를 배달해 드리는 방식이라 보안이나 본인인증 스트레스가 전혀 없습니다. 원하실 경우에만 공식 예약 연동을 별도로 안내드려요.</div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-q" type="button">AI가 만든 사진처럼 티가 나거나 라벨이 붙지 않나요? <span>+</span></button>
+      <div class="faq-a">원장님이 직접 찍은 실제 시술 사진 원본만 사용하며, 불필요한 생성 메타데이터 혼입을 점검해 자연스럽게 게시되도록 준비해 드립니다.</div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-q" type="button">무료 샘플을 신청하면 자동 결제되나요? <span>+</span></button>
+      <div class="faq-a">전혀 아닙니다. 카톡으로 사진 3장을 보내주시면 맞춤 릴스 1편과 캡션 3종을 무료로 받아 보시고, 만족하실 때만 구독을 시작하시면 됩니다.</div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div><strong id="footerBrand">컷앤포스트</strong> (Cut&amp;Post) · 미용실 전용 SNS·쇼츠·당근 마케팅 키트</div>
+    <div>시술 사진 1장으로 매일 완성되는 미용실 전용 홍보 솔루션 · 문의 및 샘플 신청은 위 폼으로 접수해 주세요.</div>
+  </footer>
+</div>
+
+<script>
+const K_SALON = 'cutnpost_req_salon';
+const K_REGION = 'cutnpost_req_region';
+const K_PHONE = 'cutnpost_req_phone';
+const K_PLAN = 'cutnpost_req_plan';
+const K_CHANNELS = 'cutnpost_req_channels';
+const K_NOTE = 'cutnpost_req_note';
+const K_SUBMITTED = 'cutnpost_req_submitted';
+
+document.querySelectorAll('.plan-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const sel = document.getElementById('planSelect');
+    sel.value = btn.dataset.plan;
+    try { localStorage.setItem(K_PLAN, sel.value); } catch (e) {}
+    document.getElementById('apply').scrollIntoView({ behavior: 'smooth' });
+  });
+});
+
+document.querySelectorAll('.ch-pill').forEach(pill => {
+  pill.addEventListener('click', () => {
+    pill.classList.toggle('on');
+    const selected = Array.from(document.querySelectorAll('.ch-pill.on')).map(el => el.dataset.ch);
+    try { localStorage.setItem(K_CHANNELS, JSON.stringify(selected)); } catch (e) {}
+  });
+});
+
+document.querySelectorAll('.faq-q').forEach(q => {
+  q.addEventListener('click', () => q.parentElement.classList.toggle('open'));
+});
+
+function showSubmitted(info) {
+  const banner = document.getElementById('savedBanner');
+  banner.textContent = `✓ 무료 샘플 신청이 임시 접수됐어요 (${info.salon} · ${info.plan}). 담당자가 확인 후 입력하신 연락처로 안내해 드릴게요.`;
+  banner.classList.add('show');
+}
+
+document.getElementById('sampleForm').addEventListener('submit', e => {
+  e.preventDefault();
+  const salon = document.getElementById('salonName').value.trim();
+  const region = document.getElementById('region').value.trim();
+  const phone = document.getElementById('phone').value.trim();
+  const plan = document.getElementById('planSelect').value;
+  const note = document.getElementById('note').value.trim();
+  const channels = Array.from(document.querySelectorAll('.ch-pill.on')).map(el => el.dataset.ch);
+  const stamp = { salon, region, phone, plan, note, channels, at: new Date().toISOString() };
+  try {
+    localStorage.setItem(K_SALON, salon);
+    localStorage.setItem(K_REGION, region);
+    localStorage.setItem(K_PHONE, phone);
+    localStorage.setItem(K_PLAN, plan);
+    localStorage.setItem(K_NOTE, note);
+    localStorage.setItem(K_CHANNELS, JSON.stringify(channels));
+    localStorage.setItem(K_SUBMITTED, JSON.stringify(stamp));
+  } catch (err) {}
+  showSubmitted(stamp);
+});
+
+// Restore saved state without overwriting on load
+try {
+  const sSalon = localStorage.getItem(K_SALON);
+  if (sSalon) document.getElementById('salonName').value = sSalon;
+  const sRegion = localStorage.getItem(K_REGION);
+  if (sRegion) document.getElementById('region').value = sRegion;
+  const sPhone = localStorage.getItem(K_PHONE);
+  if (sPhone) document.getElementById('phone').value = sPhone;
+  const sPlan = localStorage.getItem(K_PLAN);
+  if (sPlan) document.getElementById('planSelect').value = sPlan;
+  const sNote = localStorage.getItem(K_NOTE);
+  if (sNote) document.getElementById('note').value = sNote;
+  const sCh = localStorage.getItem(K_CHANNELS);
+  if (sCh) {
+    const arr = JSON.parse(sCh);
+    document.querySelectorAll('.ch-pill').forEach(p => p.classList.toggle('on', arr.includes(p.dataset.ch)));
+  }
+  const sSub = localStorage.getItem(K_SUBMITTED);
+  if (sSub) showSubmitted(JSON.parse(sSub));
+} catch (err) {}
+</script>
+</body>
+</html>
